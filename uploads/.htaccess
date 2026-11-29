@@ -1,0 +1,13 @@
+# Uploaded files are served as images only. Nothing here may ever be executed.
+Options -Indexes -ExecCGI
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+
+# Deny everything, then allow only the image types the app accepts
+<FilesMatch "^.*$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(jpe?g|png|webp)$">
+  Require all granted
+</FilesMatch>
